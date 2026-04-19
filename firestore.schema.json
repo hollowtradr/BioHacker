@@ -1,0 +1,91 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profiles and basic information",
+      "fields": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "required": true
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address",
+          "required": true
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "When the user profile was created",
+          "required": true
+        },
+        "apexScores": {
+          "type": "array",
+          "description": "Array of Apex Score document references",
+          "required": false
+        }
+      }
+    },
+    "apexScores": {
+      "description": "User's Apex analysis results",
+      "fields": {
+        "id": {
+          "type": "string",
+          "description": "Unique score ID",
+          "required": true
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to user who owns this score",
+          "required": true
+        },
+        "aestheticScore": {
+          "type": "number",
+          "description": "Score from 0-100 for aesthetic optimization",
+          "required": true
+        },
+        "performanceScore": {
+          "type": "number",
+          "description": "Score from 0-100 for performance optimization",
+          "required": true
+        },
+        "compositeScore": {
+          "type": "number",
+          "description": "Overall Apex score (weighted average)",
+          "required": true
+        },
+        "predictedFeats": {
+          "type": "map",
+          "description": "Predicted physical capabilities",
+          "required": true,
+          "fields": {
+            "run5k": {
+              "type": "string",
+              "description": "Predicted 5K run time",
+              "required": false
+            },
+            "deadlift": {
+              "type": "string",
+              "description": "Predicted deadlift capability",
+              "required": false
+            },
+            "lifespanGain": {
+              "type": "string",
+              "description": "Predicted lifespan extension",
+              "required": false
+            }
+          }
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the processed Apex image",
+          "required": true
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "When the score was created",
+          "required": true
+        }
+      }
+    }
+  }
+} 
